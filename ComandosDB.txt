@@ -1,0 +1,96 @@
+-- Database: Universidad
+
+-- DROP DATABASE IF EXISTS "Universidad";
+
+CREATE DATABASE "Universidad"
+    WITH
+    OWNER = postgres
+    ENCODING = 'UTF8'
+    LC_COLLATE = 'English_United States.1252'
+    LC_CTYPE = 'English_United States.1252'
+    LOCALE_PROVIDER = 'libc'
+    TABLESPACE = pg_default
+    CONNECTION LIMIT = -1
+    IS_TEMPLATE = False;
+--------------------------------------------------------------------------------
+
+-- Table: public.Alumnos
+
+-- DROP TABLE IF EXISTS public."Alumnos";
+
+CREATE TABLE IF NOT EXISTS public."Alumnos"
+(
+    "Id" integer NOT NULL,
+    "Nombres" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    "Apellidos" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT "Alumnos_pkey" PRIMARY KEY ("Id")
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public."Alumnos"
+    OWNER to postgres;
+------------------------------------------------------------------------------------
+
+-- Table: public.Cursos
+
+-- DROP TABLE IF EXISTS public."Cursos";
+
+CREATE TABLE IF NOT EXISTS public."Cursos"
+(
+    "Id" integer NOT NULL,
+    "Codigo_curso" character varying(30) COLLATE pg_catalog."default" NOT NULL,
+    "Nombre_curso" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT "Cursos_pkey" PRIMARY KEY ("Id")
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public."Cursos"
+    OWNER to postgres;
+
+---------------------------------------------------------------------------------------
+-- Table: public.Alumnos_Cursos
+
+-- DROP TABLE IF EXISTS public."Alumnos_Cursos";
+
+CREATE TABLE IF NOT EXISTS public."Alumnos_Cursos"
+(
+    "Id" integer NOT NULL DEFAULT nextval('"Alumnos_Cursos_Id_seq"'::regclass),
+    "Id_Alumno" integer NOT NULL,
+    "Id_Curso" integer NOT NULL,
+    CONSTRAINT "Alumnos_Cursos_pkey" PRIMARY KEY ("Id")
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public."Alumnos_Cursos"
+    OWNER to postgres;
+----------------------------------------------------------------------------------------
+
+-- Table: public.Alumnos_Cursos
+
+-- DROP TABLE IF EXISTS public."Alumnos_Cursos";
+
+CREATE TABLE IF NOT EXISTS public."Alumnos_Cursos"
+(
+    "Id" integer NOT NULL DEFAULT nextval('"Alumnos_Cursos_Id_seq"'::regclass),
+    "Id_Alumno" integer NOT NULL,
+    "Id_Curso" integer NOT NULL,
+    CONSTRAINT "Alumnos_Cursos_pkey" PRIMARY KEY ("Id"),
+    CONSTRAINT "fk_Curso" FOREIGN KEY ("Id_Curso")
+        REFERENCES public."Cursos" ("Id") MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID,
+    CONSTRAINT fk_alumno FOREIGN KEY ("Id_Alumno")
+        REFERENCES public."Alumnos" ("Id") MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public."Alumnos_Cursos"
+    OWNER to postgres;
